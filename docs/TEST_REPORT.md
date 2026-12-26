@@ -110,3 +110,6 @@
 
 - Gitleaks 8.30.1 scanned the staged tree with full redaction and found zero secret matches. Local token backups, runtime credentials, screenshot captures, and one identifier-bearing smoke record are excluded by `.gitignore` and remain in the workspace.
 
+
+- Unauthenticated HTTP reachability check for the prior automatic Instagram publication returned 200 for the public image (image/jpeg) and 200 for its Instagram permalink. Evidence: `docs/evidence/instagram-assets-publicly-verified.json`.
+

@@ -1,0 +1,15 @@
+{
+  "verifiedAtUtc": "2026-12-26T12:57:41.3026597Z",
+  "verificationMethod": "Unauthenticated HTTP HEAD",
+  "scheduledExecutionId": "16",
+  "mediaId": "18066338465647321",
+  "instagramPermalink": "https://www.instagram.com/p/DhZ4rzBlVvm/",
+  "instagramHttpStatus": 200,
+  "publicImageUrl": "https://rqbyfrzy3cdgn93g.public.blob.vercel-storage.com/daily/2026-12-26/pf-11-04-cdb60b5e8602a40b94a60546.jpg",
+  "imageHttpStatus": 200,
+  "imageContentType": [
+    "image/jpeg"
+  ],
+  "firestoreRecordVerified": true,
+  "manualExecutionIssued": false
+}
