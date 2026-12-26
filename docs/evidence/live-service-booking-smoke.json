@@ -1,0 +1,30 @@
+{
+  "verifiedAtUtc": "2026-12-26T08:15:44.090Z",
+  "testType": "Live non-payment service booking. Test account and booking are clearly identified by this evidence file.",
+  "projectId": "pureflow-982c2",
+  "customerAuthCreated": true,
+  "serviceRequestHttpStatus": 200,
+  "bookingId": "BcfYlVU6UE5NpdnFDhFb",
+  "serviceType": "Routine maintenance",
+  "bookingStatus": "requested",
+  "firestoreDocumentVerified": true,
+  "firestoreCollection": "serviceBookings",
+  "secondRequestReusedSameBooking": true,
+  "notificationDispatchResults": {
+    "push": {
+      "sent": false,
+      "reason": "device-token-missing"
+    },
+    "email": {
+      "sent": false,
+      "reason": "email-provider-not-configured"
+    },
+    "sms": {
+      "accepted": false,
+      "reason": "phone-number-missing"
+    }
+  },
+  "testAccountCreatedInFirebaseAuth": true,
+  "testAccountIdentityIncludedInEvidence": false,
+  "temporaryCredentialPersisted": false
+}

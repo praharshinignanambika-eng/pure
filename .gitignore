@@ -1,34 +1,38 @@
-node_modules/
-**/node_modules/
-**/.venv/
-**/.cache/
-**/.cxx/
-automation/runtime/
-automation/generated/
-.next/
-**/.next/
-.expo/
-**/.expo/
-dist/
-**/dist/
-web-build/
+﻿# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secrets
 .env
 .env.*
 !.env.example
-*.tsbuildinfo
-*.pem
-*.jks
-*.p12
-*.key
-firebase-debug.log
-firestore-debug.log
+*service-account*.json
+*firebase-adminsdk*.json
+
+# Expo
+.expo/
+
+# Vercel
+.vercel/
+
+# Firebase temporary files
 admin/.firebase-web-config.tmp.json
-.vercel
-.env*
+firestore-debug.log
+
+# Automation generated files
+automation/.cache/
 automation/backups/
-docs/evidence/*.png
-docs/evidence/*.jpg
-docs/evidence/*.jpeg
-docs/evidence/*.webp
-docs/evidence/live-service-booking-smoke.json
+automation/generated/
+automation/runtime/
+
+# Android build files
+mobile/.cxx/
 mobile/.eas-archive-inspect/
+
+# Dependencies and builds
+node_modules/
+dist/
+build/
+
