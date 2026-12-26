@@ -15,5 +15,9 @@
     "x86_64"
   ],
   "physicalInstallSucceeded": true,
-  "physicalLaunchProcessPresent": true
+  "physicalLaunchProcessPresent": true,
+  "publicDownloadUrl": "https://expo.dev/artifacts/eas/Adrg0wbvElOpFDbbyOPs_ekg3aeU1QxxPDW6Dbrnd2w.apk",
+  "expiresAt": "2027-01-09T09:29:10.681Z",
+  "liveFirebaseProjectEmbedded": true,
+  "liveAdminOriginEmbedded": true
 }
