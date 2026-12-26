@@ -1,0 +1,71 @@
+{
+  "observedAtUtc": "2026-12-26T08:05:48.500Z",
+  "executionId": 13,
+  "workflowId": "AJ9rMu5wskzJLnQI",
+  "mode": "trigger",
+  "scheduledTriggerObserved": true,
+  "finished": 1,
+  "status": "success",
+  "startedAt": "2026-12-26 05:59:25.089",
+  "stoppedAt": "2026-12-26 06:00:57.730",
+  "lastNode": "Await Meta publishing authorization",
+  "errorNode": null,
+  "errorType": null,
+  "errorHttpCode": null,
+  "errorMessage": "",
+  "stages": [
+    {
+      "name": "Daily 09:00 IST",
+      "hasError": false
+    },
+    {
+      "name": "Claim daily product slot",
+      "hasError": false
+    },
+    {
+      "name": "Download product reference",
+      "hasError": false
+    },
+    {
+      "name": "Generate factual caption and hashtags",
+      "hasError": false
+    },
+    {
+      "name": "Restore reference binary for AI image",
+      "hasError": false
+    },
+    {
+      "name": "Generate product-specific AI image",
+      "hasError": false
+    },
+    {
+      "name": "Upload AI image to public Vercel Blob",
+      "hasError": false
+    },
+    {
+      "name": "Build verified Instagram payload",
+      "hasError": false
+    },
+    {
+      "name": "Record generated content in Firestore",
+      "hasError": false
+    },
+    {
+      "name": "Check Instagram publishing authorization",
+      "hasError": false
+    },
+    {
+      "name": "Instagram credentials configured?",
+      "hasError": false
+    },
+    {
+      "name": "Await Meta publishing authorization",
+      "hasError": false
+    }
+  ],
+  "productId": null,
+  "productName": "HomeFlow UF Classic",
+  "publicImageUrl": "https://rqbyfrzy3cdgn93g.public.blob.vercel-storage.com/daily/2026-12-26/pf-11-04-cdb60b5e8602a40b94a60546.jpg",
+  "instagramMediaId": null,
+  "finalFirestoreRecordReached": false
+}

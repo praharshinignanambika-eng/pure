@@ -1,0 +1,19 @@
+{
+  "observedAtUtc": "2026-12-26T07:52:34.570Z",
+  "workflowId": "AJ9rMu5wskzJLnQI",
+  "executionId": "14",
+  "executionMode": "trigger",
+  "scheduledTriggerObserved": true,
+  "manualExecutionIssued": false,
+  "status": "error",
+  "finished": false,
+  "startedAt": "2026-12-26T07:52:25.189Z",
+  "stoppedAt": "2026-12-26T07:52:33.058Z",
+  "lastNode": null,
+  "instagramAuthorizationBranchReached": false,
+  "instagramContainerAttempted": false,
+  "instagramPublicationAttempted": false,
+  "publicationId": null,
+  "finalFirestoreRecordReached": false,
+  "stages": []
+}

@@ -1,0 +1,12 @@
+{
+  "verifiedAtUtc": "2026-12-26T08:45:01.6365948Z",
+  "emulator": "emulator-5554",
+  "package": "com.pureflow.watercare",
+  "result": "PASS",
+  "checks": [
+    "Release APK installed and launched",
+    "Firebase email/password login succeeded",
+    "After force-stop and relaunch profile remains authenticated"
+  ],
+  "visibleProfileLabel": "PUREFLOW Demo Customer"
+}

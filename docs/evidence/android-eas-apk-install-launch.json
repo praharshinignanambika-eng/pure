@@ -1,0 +1,10 @@
+{
+  "checkedAtUtc": "2026-12-26T09:19:41.3118813Z",
+  "apk": "dist/PUREFLOW-Android-EAS-Preview.apk",
+  "emulator": "emulator-5554",
+  "installResult": "success",
+  "processId": "6620",
+  "launchScreenshot": "docs/evidence/android-eas-apk-launch.png",
+  "uiTree": "docs/evidence/android-eas-apk-launch.xml",
+  "notificationPermission": "granted-for-emulator-test"
+}

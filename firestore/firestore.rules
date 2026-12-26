@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() { return signedIn() && request.auth.token.admin == true; }
+    function approvedDealer() {
+      return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'dealer'
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.dealerStatus == 'approved';
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || admin());
+      allow create: if signedIn() && request.auth.uid == userId
+        && request.resource.data.role == 'customer'
+        && request.resource.data.keys().hasOnly(['uid','email','displayName','phone','role','createdAt'])
+        && request.resource.data.phone is string;
+      allow update: if signedIn() && request.auth.uid == userId
+        && request.resource.data.get('role', null) == resource.data.get('role', null)
+        && request.resource.data.get('dealerStatus', null) == resource.data.get('dealerStatus', null)
+        && request.resource.data.get('dealerApplicationId', null) == resource.data.get('dealerApplicationId', null)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','phone','pushToken','pushTokenUpdatedAt']);
+      allow update, delete: if admin();
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if admin();
+    }
+    match /dealerPricing/{productId} {
+      allow read: if admin() || approvedDealer();
+      allow write: if admin();
+    }
+    match /categories/{categoryId} { allow read: if true; allow write: if admin(); }
+    match /dealerApplications/{applicationId} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow read: if admin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update, delete: if admin();
+    }
+    match /orders/{orderId} {
+      // Orders are created by the authenticated Vercel API using Admin SDK after
+      // product/role price validation. Client writes would permit price tampering.
+      allow create: if false;
+      allow read: if admin() || (signedIn() && resource.data.uid == request.auth.uid) || (approvedDealer() && resource.data.uid == request.auth.uid);
+      // Payment confirmation and order status updates require trusted server/admin.
+      allow update: if admin();
+      allow delete: if admin();
+    }
+    match /serviceBookings/{bookingId} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'requested';
+      allow read: if admin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update, delete: if admin();
+    }
+    match /addresses/{addressId} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read, delete: if admin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update: if admin() || (signedIn() && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid);
+    }
+    match /notifications/{notificationId} {
+      allow read: if admin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update: if signedIn() && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read','readAt']);
+      allow create, delete: if admin();
+    }
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if admin() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

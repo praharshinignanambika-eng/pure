@@ -1,0 +1,15 @@
+{
+  "checkedAtUtc": "2026-12-26T11:04:51.7423159Z",
+  "easBuildId": "f3a1e972-6797-466b-9283-bbb3e3323a94",
+  "status": "FINISHED",
+  "apkRelativePath": "dist/PUREFLOW-Android-Release-FCM.apk",
+  "sizeBytes": 114876713,
+  "sha256": "D52CAAC4335FEA5B326ED58CDF91B483FAB4DAACD360240B7168372A74BABF42",
+  "signatureVerified": true,
+  "androidPackage": "com.pureflow.watercare",
+  "nativeCodeLine": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'",
+  "googleAppIdResourcePresent": true,
+  "fcmSenderResourcePresent": true,
+  "firebaseResourceValuesRecorded": false,
+  "buildToolVersion": "37.0.0"
+}

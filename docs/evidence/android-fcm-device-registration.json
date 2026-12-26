@@ -1,0 +1,12 @@
+{
+  "checkedAtUtc": "2026-12-26T12:43:08.562Z",
+  "accountExists": true,
+  "signedInAtUtc": "2026-12-26T12:01:36.000Z",
+  "signedInWithinTenMinutes": false,
+  "userProfileExists": true,
+  "nativeFcmTokenPresent": true,
+  "tokenUpdatedAtUtc": "2026-12-26T12:03:20.946Z",
+  "tokenUpdatedWithinTenMinutes": false,
+  "credentialValuesRecorded": false,
+  "accountIdentifiersRecorded": false
+}

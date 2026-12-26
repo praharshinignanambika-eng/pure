@@ -1,0 +1,19 @@
+{
+  "verifiedAtUtc": "2026-12-26T12:34:44.2722344Z",
+  "buildId": "29154b8a-9e20-4036-938a-19aa2de146a7",
+  "buildStatus": "FINISHED",
+  "buildProfile": "preview",
+  "sdkVersion": "58.0.0",
+  "package": "com.pureflow.watercare",
+  "artifactPath": "dist\\PUREFLOW-Android-EAS-Referral-Preview.apk",
+  "artifactBytes": 114877073,
+  "sha256": "26433AB2668863C18B05DBAE82E16E0DAE6AE6C4BEABF8AD0A98E1537794A192",
+  "signatureVerified": true,
+  "signingCertificateSha256": "39f746b42170dcd0f71337970092cba261b1812b40d7fd3cbaf52a97265fcb86",
+  "abis": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "physicalInstallSucceeded": true,
+  "physicalLaunchProcessPresent": true
+}

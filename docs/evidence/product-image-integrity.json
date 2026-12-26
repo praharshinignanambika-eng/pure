@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-12-26T02:04:34.2295129Z",
+  "assignedProducts": 60,
+  "uniqueFiles": 60,
+  "validImageFiles": 60,
+  "uniqueSha256": 60,
+  "issues": [],
+  "visualContactSheets": [
+    "docs/evidence/product-images-review-01.jpg",
+    "docs/evidence/product-images-review-02.jpg",
+    "docs/evidence/product-images-review-03.jpg"
+  ]
+}

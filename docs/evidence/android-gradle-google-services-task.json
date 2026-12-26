@@ -1,0 +1,11 @@
+{
+  "checkedAtUtc": "2026-12-26T10:41:21.9905637Z",
+  "nativeGradleTask": ":app:processReleaseGoogleServices",
+  "taskResult": "BUILD_SUCCESSFUL",
+  "pluginVersion": "4.5.0",
+  "androidPackage": "com.pureflow.watercare",
+  "generatedResource": "mobile/android/app/build/generated/res/processReleaseGoogleServices/values/values.xml",
+  "googleAppIdResourcePresent": true,
+  "fcmSenderResourcePresent": true,
+  "firebaseOptionsValuesRecorded": false
+}

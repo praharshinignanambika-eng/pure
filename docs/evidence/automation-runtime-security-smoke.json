@@ -1,0 +1,22 @@
+{
+  "checkedAtUtc": "2026-12-26T11:32:10.2715436Z",
+  "n8nVersion": "2.50.20",
+  "loopbackHealthEndpointHealthy": true,
+  "listeningAddresses": [
+    "127.0.0.1"
+  ],
+  "exposedBeyondLoopback": false,
+  "npmAuditExitCode": 1,
+  "npmAdvisoryCounts": {
+    "info": 0,
+    "low": 2,
+    "moderate": 42,
+    "high": 66,
+    "critical": 32,
+    "total": 142
+  },
+  "recommendedFixForDirectN8n": "1.17.0",
+  "recommendedFixIsMajorChange": true,
+  "forcedDependencyChangesApplied": false,
+  "tokenValuesRecorded": false
+}

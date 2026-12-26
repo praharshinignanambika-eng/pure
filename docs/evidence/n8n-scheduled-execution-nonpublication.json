@@ -1,0 +1,14 @@
+{
+  "observedAt": "2026-12-26T03:35:40.106Z",
+  "scheduledExecutionId": "1",
+  "workflowId": "AJ9rMu5wskzJLnQI",
+  "workflowName": "PUREFLOW daily Instagram product post",
+  "mode": "trigger",
+  "status": "error",
+  "startedAt": "2026-12-26T03:35:25.523Z",
+  "stoppedAt": "2026-12-26T03:35:30.888Z",
+  "finished": false,
+  "executedStages": [],
+  "instagramPublicationAttempted": false,
+  "note": "This scheduled run was not manually executed. Instagram credentials are absent, so successful publication is not expected."
+}

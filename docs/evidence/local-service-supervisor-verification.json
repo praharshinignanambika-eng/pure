@@ -1,0 +1,36 @@
+{
+  "verifiedAt": "2026-12-26T12:26:14.326154+05:30",
+  "workspace": "C:\\Users\\PRAVEEN\\OneDrive\\Desktop\\UI",
+  "checks": {
+    "firebaseServiceAccountEnv": {
+      "present": true,
+      "credentialJsonValid": true,
+      "projectIdMatches": "pureflow-982c2",
+      "gitIgnored": true,
+      "gitTracked": false
+    },
+    "imageServiceSupervisor": {
+      "script": "automation/ai/run-image-service.ps1",
+      "powershellParseSucceeded": true,
+      "scheduledTaskState": "Running",
+      "scheduledTaskLastResult": "0x00041301",
+      "listenerAddress": "127.0.0.1",
+      "listenerCount": 1,
+      "healthHttpStatus": 200,
+      "duplicateListenerDetected": false,
+      "supervisorBehavior": "waits for an already-running healthy instance and starts uvicorn only after port 8787 is free",
+      "supervisorProcessIds": [
+        14932
+      ],
+      "supervisorProcessFound": true,
+      "recoveryTest": {
+        "workerPidTerminatedForTest": 13248,
+        "newListenerPid": 21036,
+        "healthHttpStatus": 200,
+        "taskRunning": true,
+        "singleListener": true,
+        "result": "Supervisor relaunched the worker and the image health endpoint returned 200 after cold startup."
+      }
+    }
+  }
+}

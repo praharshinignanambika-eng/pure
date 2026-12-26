@@ -1,0 +1,11 @@
+{
+  "checkedAtUtc": "2026-12-26T10:02:50.3198129Z",
+  "device": "Android emulator",
+  "package": "com.pureflow.watercare",
+  "buildId": "29154b8a-9e20-4036-938a-19aa2de146a7",
+  "firebaseProject": "pureflow-982c2",
+  "emailPasswordAuthentication": "PASS",
+  "authenticatedHomeReached": true,
+  "sessionPersistedAfterForceStopAndRelaunch": "PASS",
+  "accountValuesStored": false
+}

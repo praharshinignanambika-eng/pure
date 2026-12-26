@@ -1,0 +1,13 @@
+{
+  "verifiedAtUtc": "2026-12-26T08:13:00.108Z",
+  "workflowId": "AJ9rMu5wskzJLnQI",
+  "active": true,
+  "timezone": "Asia/Kolkata",
+  "nodeCount": 17,
+  "scheduleNode": "Daily 09:00 IST",
+  "interval": "days",
+  "hour": 9,
+  "minute": 0,
+  "duplicateWorkflowId": "KO7sjBfvM2k89FKb",
+  "duplicateActive": false
+}

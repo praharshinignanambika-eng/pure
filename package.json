@@ -1,0 +1,28 @@
+{
+  "name": "pureflow-ecosystem",
+  "private": true,
+  "workspaces": [
+    "mobile",
+    "shared",
+    "admin"
+  ],
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "scripts": {
+    "mobile": "npm run start --workspace mobile",
+    "typecheck:mobile": "npm run typecheck --workspace mobile",
+    "typecheck:admin": "npm exec --workspace admin tsc -- --noEmit",
+    "admin:dev": "npm run dev --workspace admin",
+    "admin:build": "npm run build --workspace admin",
+    "admin:seed:products": "npm run seed:products --workspace admin",
+    "admin:set-claim": "npm run set-admin-claim --workspace admin",
+    "postinstall": "node scripts/apply-worklets-api-compat.cjs",
+    "lint": "expo lint"
+  },
+  "dependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "verifiedAtUtc": "2026-12-26T04:54:55.0955065+00:00",
+  "deploymentId": "dpl_5L4c9wM2qF9X1Xs32aAA9Y4NyAYM",
+  "productionUrl": "https://pureflow-admin-six.vercel.app",
+  "vercelState": "READY",
+  "publicRootHttpStatus": 200,
+  "catalogHttpStatus": 200,
+  "catalogProductCount": 60,
+  "protectedAutomationEndpointUnauthenticatedStatus": 401,
+  "projectRootDirectoryPreserved": "admin",
+  "note": "Deployment verified from an unauthenticated request. Admin actions remain subject to Firebase authentication and admin claims."
+}

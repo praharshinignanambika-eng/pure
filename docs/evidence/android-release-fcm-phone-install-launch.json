@@ -1,0 +1,9 @@
+{
+  "checkedAtUtc": "2026-12-26T11:05:32.5709138Z",
+  "deviceModel": "V2240",
+  "package": "com.pureflow.watercare",
+  "installResult": "Performing Streamed Install\r\nSuccess",
+  "appProcessRunning": true,
+  "notificationPermission": "Unknown command: check-permission",
+  "screenCaptured": false
+}

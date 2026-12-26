@@ -1,0 +1,17 @@
+import fs from 'node:fs/promises';
+const origin='https://pureflow-admin-six.vercel.app';
+const secret=process.env.PUREFLOW_MARKETING_UPLOAD_SECRET;
+if(!secret) throw new Error('Protected integration secret not loaded.');
+const catalogResponse=await fetch(`${origin}/api/catalog`);
+const catalog=await catalogResponse.json();
+if(!catalogResponse.ok||!Array.isArray(catalog.products)) throw new Error(`Catalog endpoint failed: ${catalogResponse.status}`);
+const protectedProbe=await fetch(`${origin}/api/automation/error`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({execution:{id:'unauthenticated-probe'}})});
+if(protectedProbe.status!==401) throw new Error(`Unauthenticated error API returned ${protectedProbe.status}, expected 401.`);
+const executionId=`pureflow-live-api-test-${Date.now()}`;
+const event={workflow:{id:'local-integration-test',name:'PUREFLOW protected error endpoint test'},execution:{id:executionId,lastNodeExecuted:'Synthetic security test',error:{message:'Authorized fixture used to verify protected error logging. No workflow failed and no Instagram post was attempted.'}}};
+const logged=await fetch(`${origin}/api/automation/error`,{method:'POST',headers:{authorization:`Bearer ${secret}`,'content-type':'application/json'},body:JSON.stringify(event)});
+const result=await logged.json();
+if(!logged.ok||!result.recorded) throw new Error(`Authorized error fixture failed: HTTP ${logged.status} ${JSON.stringify(result)}`);
+const evidence={verifiedAt:new Date().toISOString(),deployment:'https://pureflow-admin-six.vercel.app',catalog:{httpStatus:catalogResponse.status,productCount:catalog.products.length},authorization:{anonymousStatus:protectedProbe.status,authorizedFixtureStatus:logged.status,firestoreErrorEventRecorded:result.recorded,eventId:result.eventId,fixtureOnly:true,actualWorkflowFailure:false,instagramPublicationAttempted:false}};
+await fs.writeFile(new URL('../../docs/evidence/automation-error-endpoint-live-test.json',import.meta.url),JSON.stringify(evidence,null,2)+'\n');
+console.log(JSON.stringify(evidence));

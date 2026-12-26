@@ -1,0 +1,33 @@
+{
+  "verifiedAt": "2026-12-26T06:01:18.155Z",
+  "ownerAuthenticated": true,
+  "activeWorkflows": [
+    {
+      "id": "Vf4tRvFsKlGdK3Nl",
+      "name": "PUREFLOW Instagram error logger",
+      "active": true,
+      "nodeCount": 3,
+      "timezone": "Asia/Kolkata",
+      "errorWorkflow": null
+    },
+    {
+      "id": "AJ9rMu5wskzJLnQI",
+      "name": "PUREFLOW daily Instagram product post",
+      "active": true,
+      "nodeCount": 17,
+      "timezone": "Asia/Kolkata",
+      "errorWorkflow": "Vf4tRvFsKlGdK3Nl"
+    }
+  ],
+  "duplicateWorkflow": {
+    "id": "KO7sjBfvM2k89FKb",
+    "active": false
+  },
+  "schedule": {
+    "dailyAt": "09:00",
+    "timezone": "Asia/Kolkata"
+  },
+  "instagramCredentialsPresent": false,
+  "publicationExpected": false,
+  "nextAction": "Await official Meta/Instagram account publishing authorization; workflow can complete generation, upload and execution recording."
+}

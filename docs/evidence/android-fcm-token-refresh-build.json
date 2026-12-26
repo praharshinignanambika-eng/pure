@@ -1,0 +1,25 @@
+{
+  "checkedAtUtc": "2026-12-26T11:52:28.7125518Z",
+  "easBuildId": "f970476c-081e-43e9-8af3-86a573646c80",
+  "apkPath": "dist/PUREFLOW-Android-Release-FCM-token-refresh.apk",
+  "apkBytes": 114880689,
+  "apkSha256": "01B890296EF458DDEA8A232B58EE3A09DC63144C3FE050AC13543D469014A156",
+  "apkSignatureVerified": true,
+  "installedInPlaceOnAuthorizedPhysicalDevice": true,
+  "applicationLaunchVerified": true,
+  "recentNativeFcmRegistrationObserved": true,
+  "fcmApiEnabled": true,
+  "projectNumberAlignmentVerified": true,
+  "providerAccepted": false,
+  "pushDeliveryVerified": false,
+  "errorCode": "messaging/mismatched-credential",
+  "tokenValuesRecorded": false,
+  "accountIdentifiersRecorded": false,
+  "supportedAbis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "notificationAppOpAllowsPosting": true
+}

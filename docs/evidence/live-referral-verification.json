@@ -1,0 +1,12 @@
+{
+  "checkedAtUtc": "2026-12-26T09:30:59.349Z",
+  "liveApi": "https://pureflow-admin-six.vercel.app",
+  "codeGeneration": "verified",
+  "referralApplication": "verified",
+  "duplicateSubmission": "idempotent",
+  "selfReferral": "rejected",
+  "unauthenticatedRequest": "401",
+  "invalidToken": "401",
+  "firestoreTracking": "verified exactly once",
+  "temporaryTestDataCleanup": "verified"
+}

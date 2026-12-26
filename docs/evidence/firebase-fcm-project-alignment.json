@@ -1,0 +1,10 @@
+{
+  "checkedAtUtc": "2026-12-26T11:12:25.476Z",
+  "androidPackageMatches": true,
+  "androidConfigMatchesExpectedFirebaseProject": true,
+  "publicFirebaseProjectMatchesAndroidConfig": true,
+  "adminServiceAccountProjectMatchesAndroidConfig": true,
+  "adminServiceAccountEmailDomainMatchesProject": true,
+  "projectIdsRecorded": false,
+  "accountEmailRecorded": false
+}

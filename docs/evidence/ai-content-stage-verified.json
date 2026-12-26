@@ -1,0 +1,42 @@
+{
+  "recordedAt": "2026-12-26T02:03:32.7697265Z",
+  "imageGeneration": {
+    "status": "tested",
+    "model": "segmind/Segmind-Vega",
+    "license": "Apache-2.0",
+    "productId": "pf-01-01",
+    "productName": "AquaOne Smart RO",
+    "category": "Water Purifiers",
+    "reference": "mobile/assets/products/pf-01-01.webp",
+    "output": "automation/generated/ai-posts/aquaone-smart-ro-34dcea699e72.jpg",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 83977,
+    "sha256": "34dcea699e7281d105f5a964004ed3e185cba6edc7de17ff0a707bf1c105c276",
+    "visualReview": "Viewed and confirmed as a realistic water purifier image matching the catalog category and reference"
+  },
+  "captionGeneration": {
+    "status": "tested",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "license": "Apache-2.0",
+    "caption": "AquaOne Smart RO | Water Purifiers\n\nFind the PUREFLOW fit for your home.",
+    "hashtags": [
+      "#PureFlow",
+      "#HomeWaterCare",
+      "#SmartLiving",
+      "#WaterFiltration",
+      "#WaterCare",
+      "#WaterPurifier"
+    ]
+  },
+  "publicHosting": {
+    "provider": "Vercel static asset",
+    "cost": "Existing free project deployment",
+    "url": "https://pureflow-admin-six.vercel.app/marketing/ai/aquaone-smart-ro-34dcea699e72.jpg",
+    "httpStatus": 200,
+    "contentType": "image/jpeg",
+    "bytes": 83977
+  },
+  "instagramPublishing": "not tested; Meta and Instagram publishing credentials are not configured",
+  "schedule": "not verified; daily workflow is inactive and has no Google Sheets credentials"
+}

@@ -1,0 +1,15 @@
+{
+  "verifiedAtUtc": "2026-12-26T08:00:57.066Z",
+  "workflowId": "AJ9rMu5wskzJLnQI",
+  "active": true,
+  "timezone": "Asia/Kolkata",
+  "nodeCount": 17,
+  "scheduledHourAsiaKolkata": 13,
+  "scheduledMinuteAsiaKolkata": 35,
+  "plannedRunAt": "2026-12-26T08:05:30.873Z",
+  "scheduleSource": "n8n schedule trigger",
+  "manualExecutionIssued": false,
+  "publicationAuthorizationConfigured": true,
+  "instagramPublicationExpected": true,
+  "tokenStoredWithWindowsDpapi": true
+}

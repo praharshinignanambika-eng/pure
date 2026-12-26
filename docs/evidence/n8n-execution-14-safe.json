@@ -1,0 +1,31 @@
+{
+  "observedAtUtc": "2026-12-26T08:02:29.851Z",
+  "executionId": 14,
+  "workflowId": "AJ9rMu5wskzJLnQI",
+  "mode": "trigger",
+  "scheduledTriggerObserved": true,
+  "finished": 0,
+  "status": "error",
+  "startedAt": "2026-12-26 07:52:25.189",
+  "stoppedAt": "2026-12-26 07:52:33.058",
+  "lastNode": "Claim daily product slot",
+  "errorNode": "Claim daily product slot",
+  "errorType": "NodeApiError",
+  "errorHttpCode": "409",
+  "errorMessage": "A workflow run is already reserved for this date.",
+  "stages": [
+    {
+      "name": "Daily 09:00 IST",
+      "hasError": false
+    },
+    {
+      "name": "Claim daily product slot",
+      "hasError": true
+    }
+  ],
+  "productId": null,
+  "productName": null,
+  "publicImageUrl": null,
+  "instagramMediaId": null,
+  "finalFirestoreRecordReached": false
+}

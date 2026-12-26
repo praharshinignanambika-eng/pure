@@ -1,0 +1,23 @@
+{
+  "checkedAtUtc": "2026-12-26T09:21:11.6805434Z",
+  "buildId": "72f19ef4-3cc0-4195-b71c-77fd076371fe",
+  "easStatus": "FINISHED",
+  "artifactAvailable": true,
+  "apk": "dist/PUREFLOW-Android-EAS-Preview.apk",
+  "sizeBytes": 114859593,
+  "sha256": "03CD0C9F45137FAD9E2D3D256A3406400CFBC5D9768FC582424680BB6171EF2E",
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "apksignerExitCode": 0,
+  "signatureVerified": true,
+  "signerSha256": "39f746b42170dcd0f71337970092cba261b1812b40d7fd3cbaf52a97265fcb86",
+  "debugCertificate": false,
+  "signingSchemes": [
+    "v2"
+  ],
+  "installedAndLaunched": true
+}

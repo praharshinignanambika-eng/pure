@@ -1,0 +1,39 @@
+{
+  "name": "admin",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "seed:products": "tsx scripts/seed-products.ts",
+    "test:live-auth": "tsx scripts/verify-live-auth.ts",
+    "set-admin-claim": "tsx scripts/set-admin-claim.ts",
+    "test": "tsx --test tests/payment-verification.test.ts tests/order-policy.test.ts tests/product-assets.test.ts tests/automation-workflow.test.ts tests/notifications.test.ts tests/service-booking-policy.test.ts tests/marketing-upload.test.ts tests/automation-policy.test.ts tests/automation-error-policy.test.ts tests/referrals.test.ts",
+    "test:rules": "tsx --test ../firestore/tests/rules.test.ts"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
+    "jose": "6.3.1",
+    "lucide-react": "^1.96.0",
+    "next": "16.5.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  }
+}

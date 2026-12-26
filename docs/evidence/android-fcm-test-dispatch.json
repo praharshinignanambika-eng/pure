@@ -1,0 +1,10 @@
+{
+  "checkedAtUtc": "2026-12-26T12:03:35.944Z",
+  "windowMinutes": 10,
+  "candidateNativeFcmDevices": 1,
+  "tokenValuesRecorded": false,
+  "accountIdentifiersRecorded": false,
+  "deliveryAttempted": true,
+  "providerAccepted": false,
+  "errorCode": "messaging/mismatched-credential"
+}

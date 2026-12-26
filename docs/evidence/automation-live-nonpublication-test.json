@@ -1,0 +1,24 @@
+{
+  "verifiedAt": "2026-12-26T03:18:08.932Z",
+  "scope": "live production public image upload and authenticated Firebase Admin-backed automation reservation/state transitions; no Instagram publication attempted",
+  "image": {
+    "productId": "pf-11-04",
+    "generatedBy": "local Segmind-Vega model",
+    "uploadStatus": 200,
+    "publicStatus": 200,
+    "url": "https://rqbyfrzy3cdgn93g.public.blob.vercel-storage.com/daily/2026-12-26/pf-11-04-cdb60b5e8602a40b94a60546.jpg",
+    "bytes": 103165,
+    "contentType": "image/jpeg",
+    "sha256": "cdb60b5e8602a40b94a60546d0f6d0db528e5043539cefe90f7af5b70cc287a8",
+    "publicSha256": "cdb60b5e8602a40b94a60546d0f6d0db528e5043539cefe90f7af5b70cc287a8"
+  },
+  "firestore": {
+    "testRunDate": "2000-01-01",
+    "productId": "pf-08-03",
+    "claimStatus": 200,
+    "generatedStatus": "generated",
+    "finalStatus": "failed",
+    "publicationAttempted": false,
+    "instagramMediaId": null
+  }
+}

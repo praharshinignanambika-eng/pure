@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-26T09:09:22.6427386Z",
+  "base": "https://pureflow-admin-six.vercel.app",
+  "checks": [
+    {
+      "path": "/api/admin/dealers",
+      "method": "PATCH",
+      "status": 401,
+      "body": "{\"error\":\"Sign in required.\"}"
+    },
+    {
+      "path": "/api/admin/service",
+      "method": "PATCH",
+      "status": 401,
+      "body": "{\"error\":\"Sign in required.\"}"
+    },
+    {
+      "path": "/api/admin/products",
+      "method": "POST",
+      "status": 403,
+      "body": "{\"error\":\"Admin permission required.\"}"
+    },
+    {
+      "path": "/api/admin/products",
+      "method": "PATCH",
+      "status": 403,
+      "body": "{\"error\":\"Admin permission required.\"}"
+    },
+    {
+      "path": "/api/catalog",
+      "status": 200,
+      "role": "customer",
+      "productCount": 60,
+      "sampleProduct": "AquaOne Smart RO",
+      "dealerPriceKeys": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-26T09:15:19.1402176Z",
+  "buildId": "72f19ef4-3cc0-4195-b71c-77fd076371fe",
+  "status": "IN_PROGRESS",
+  "updatedAt": "2026-12-26T08:51:39.747Z",
+  "platform": "ANDROID",
+  "distribution": "INTERNAL",
+  "profile": "preview",
+  "artifactAvailable": false,
+  "logHttpStatus": 200,
+  "logCharacters": 409646,
+  "latestLogTimestamp": "2026-12-26T09:14:00.553Z"
+}

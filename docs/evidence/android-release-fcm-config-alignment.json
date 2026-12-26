@@ -1,0 +1,8 @@
+{
+  "checkedAtUtc": "2026-12-26T11:12:45.0557426Z",
+  "nativeGeneratedFirebaseAppIdMatchesGoogleServices": true,
+  "nativeGeneratedSenderIdMatchesGoogleServices": true,
+  "apkContainsExpectedFirebaseAppId": false,
+  "apkContainsExpectedFcmSenderId": false,
+  "configurationValuesRecorded": false
+}

@@ -1,0 +1,17 @@
+{
+  "verifiedAt": "2026-12-26T03:24:58.695Z",
+  "deployment": "https://pureflow-admin-six.vercel.app",
+  "catalog": {
+    "httpStatus": 200,
+    "productCount": 60
+  },
+  "authorization": {
+    "anonymousStatus": 401,
+    "authorizedFixtureStatus": 200,
+    "firestoreErrorEventRecorded": true,
+    "eventId": "execution-pureflow-live-api-test-1798255497811",
+    "fixtureOnly": true,
+    "actualWorkflowFailure": false,
+    "instagramPublicationAttempted": false
+  }
+}

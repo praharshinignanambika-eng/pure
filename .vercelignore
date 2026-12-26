@@ -1,0 +1,28 @@
+.git
+.env
+.env.*
+!**/.env.example
+**/.env.local
+node_modules
+**/node_modules
+automation/runtime
+automation/.venv
+automation/.cache
+automation/generated
+admin/.next
+**/.next
+**/.cxx
+mobile/android/app/google-services.json
+
+# This deployment serves the Next.js admin app only. Exclude the other
+# monorepo workspaces and their native/model build artifacts from upload.
+mobile/.cxx
+mobile/.expo
+mobile/android
+mobile/dist
+/automation/
+docs
+documentation
+firestore
+dist
+.expo

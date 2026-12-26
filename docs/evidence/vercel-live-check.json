@@ -1,0 +1,22 @@
+{
+  "recordedAt": "2026-12-26T02:04:34.2295129Z",
+  "project": "pureflow-admin",
+  "productionUrl": "https://pureflow-admin-six.vercel.app",
+  "latestDeployment": {
+    "status": "READY",
+    "deployment": "https://pureflow-admin-2x7h04quy-praharshinignanambika-6764.vercel.app",
+    "id": "dpl_GjEVqR2MuPiN4gUXeF32vQTmMJuT",
+    "target": "production"
+  },
+  "checks": {
+    "loginPageHttp": 200,
+    "loginVisible": true,
+    "catalogHttp": 200,
+    "catalogProductCount": 60,
+    "generatedImageHttp": 200,
+    "generatedImageContentType": "image/jpeg",
+    "unauthAdminProductMutationHttp": 403,
+    "unauthPrivilegedRoutesDenied": true
+  },
+  "generatedImageUrl": "https://pureflow-admin-six.vercel.app/marketing/ai/aquaone-smart-ro-34dcea699e72.jpg"
+}

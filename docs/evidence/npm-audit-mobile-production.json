@@ -1,0 +1,24 @@
+{
+  "package": "mobile",
+  "checkedAtUtc": "2026-12-26T09:54:38.6509572Z",
+  "command": "npm audit --omit=dev --json",
+  "exitCode": 1,
+  "counts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 6,
+    "high": 2,
+    "critical": 0,
+    "total": 8
+  },
+  "packages": [
+    "@expo/fingerprint",
+    "css-select",
+    "css-what",
+    "domutils",
+    "expo",
+    "lucide-react-native",
+    "minimatch",
+    "react-native-svg"
+  ]
+}

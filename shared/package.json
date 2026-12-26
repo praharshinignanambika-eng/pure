@@ -1,0 +1,7 @@
+{
+  "name": "@pureflow/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {"./catalog": "./catalog.ts", "./types": "./types.ts"}
+}

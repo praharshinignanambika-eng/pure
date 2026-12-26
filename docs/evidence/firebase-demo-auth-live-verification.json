@@ -1,0 +1,9 @@
+{
+  "checkedAtUtc": "2026-12-26T10:01:07.1291324Z",
+  "test": "Firebase email/password sign-in via Identity Toolkit",
+  "result": "PASS",
+  "httpOperationSucceeded": true,
+  "uidMatchesProtectedDemoMetadata": true,
+  "tokenResponsePersisted": false,
+  "liveFirebaseProject": "pureflow-982c2"
+}

@@ -1,0 +1,51 @@
+{
+  "verifiedAtUtc": "2026-12-26T08:20:56.7400523+00:00",
+  "tasks": [
+    {
+      "name": "PUREFLOW local caption service",
+      "state": "Running",
+      "lastRunTime": "2026-12-26T04:32:06.0000000Z",
+      "lastResult": 267009,
+      "triggerTypes": [
+        "MSFT_TaskLogonTrigger"
+      ],
+      "restartCount": 3,
+      "restartInterval": "PT1M"
+    },
+    {
+      "name": "PUREFLOW local image service",
+      "state": "Running",
+      "lastRunTime": "2026-12-26T06:53:18.0000000Z",
+      "lastResult": 267009,
+      "triggerTypes": [
+        "MSFT_TaskLogonTrigger"
+      ],
+      "restartCount": 3,
+      "restartInterval": "PT1M"
+    },
+    {
+      "name": "PUREFLOW n8n runtime",
+      "state": "Disabled",
+      "lastRunTime": "2026-12-26T03:44:01.0000000Z",
+      "lastResult": 0,
+      "triggerTypes": [
+        "MSFT_TaskLogonTrigger"
+      ],
+      "restartCount": 3,
+      "restartInterval": "PT1M"
+    },
+    {
+      "name": "PUREFLOW n8n runtime repaired",
+      "state": "Running",
+      "lastRunTime": "2026-12-26T07:43:24.0000000Z",
+      "lastResult": 267009,
+      "triggerTypes": [
+        "MSFT_TaskLogonTrigger"
+      ],
+      "restartCount": 3,
+      "restartInterval": "PT1M"
+    }
+  ],
+  "confirmedStartupOrRecovery": false,
+  "notes": "Tasks are running in this session. Task registration alone does not prove restart recovery after a host reboot."
+}

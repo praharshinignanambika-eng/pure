@@ -1,0 +1,12 @@
+{
+  "verifiedAtUtc": "2026-12-26T05:17:22.091Z",
+  "collection": "automationPosts",
+  "documentId": "daily-2026-12-26",
+  "exists": true,
+  "status": "reserved",
+  "productId": "pf-11-04",
+  "attempts": 2,
+  "failureCode": null,
+  "updatedAt": "2026-12-26T05:00:34.303Z",
+  "source": "read-only Firebase Admin SDK read"
+}

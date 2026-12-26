@@ -1,0 +1,9 @@
+{
+  "verifiedAtUtc": "2026-12-26T08:30:45.3587241+00:00",
+  "device": "emulator-5554",
+  "package": "com.pureflow.watercare",
+  "appProcessId": "3257",
+  "topActivity": "topResumedActivity=ActivityRecord{199193693 u0 com.pureflow.watercare/.MainActivity t16}",
+  "screenshot": "docs/evidence/android-launch-current.png",
+  "screenshotBytes": 406999
+}

@@ -1,0 +1,53 @@
+{
+  "verifiedAtUtc": "2026-12-26T12:36:10.7527419Z",
+  "source": "read-only SQLite query of automation/runtime/.n8n/database.sqlite",
+  "healthHttpStatus": 200,
+  "startupTaskName": "PUREFLOW n8n runtime repaired",
+  "startupTaskState": "Running",
+  "startupTaskLastRun": "2026-12-26T17:48:53.0000000+05:30",
+  "workflowCount": 3,
+  "workflows": [
+    {
+      "id": "AJ9rMu5wskzJLnQI",
+      "name": "PUREFLOW daily Instagram product post",
+      "active": true,
+      "nodeCount": 17,
+      "schedule": [
+        {
+          "type": "n8n-nodes-base.scheduleTrigger",
+          "field": "days",
+          "hour": 9,
+          "minute": 0
+        }
+      ]
+    },
+    {
+      "id": "KO7sjBfvM2k89FKb",
+      "name": "PUREFLOW daily Instagram product post",
+      "active": false,
+      "nodeCount": 14,
+      "schedule": [
+        {
+          "type": "n8n-nodes-base.scheduleTrigger",
+          "field": "days",
+          "hour": 9,
+          "minute": 0
+        }
+      ]
+    },
+    {
+      "id": "Vf4tRvFsKlGdK3Nl",
+      "name": "PUREFLOW Instagram error logger",
+      "active": true,
+      "nodeCount": 3,
+      "schedule": []
+    }
+  ],
+  "scheduleEvidence": "docs/evidence/n8n-daily-schedule-restored-verified.json",
+  "scheduledRunEvidence": "docs/evidence/instagram-scheduled-run-latest.json",
+  "scheduledTriggerObserved": true,
+  "manualExecutionIssued": false,
+  "executionStatus": "success",
+  "instagramPermalink": "https://www.instagram.com/p/DhZ4rzBlVvm/",
+  "firestorePublicationVerified": true
+}

@@ -1,0 +1,14 @@
+{
+  "path": "C:\\Users\\PRAVEEN\\OneDrive\\Desktop\\UI\\dist\\PUREFLOW-Android-Release-EAS.apk",
+  "bytes": 114877073,
+  "sha256": "26433AB2668863C18B05DBAE82E16E0DAE6AE6C4BEABF8AD0A98E1537794A192",
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "buildId": "29154b8a-9e20-4036-938a-19aa2de146a7",
+  "signatureVerified": true,
+  "signingCertificateSha256": "39f746b42170dcd0f71337970092cba261b1812b40d7fd3cbaf52a97265fcb86"
+}

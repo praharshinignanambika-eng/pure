@@ -1,0 +1,24 @@
+{
+  "generated": true,
+  "runDate": "2026-12-26",
+  "productId": "pf-11-04",
+  "productName": "HomeFlow UF Classic",
+  "category": "UF Purifiers",
+  "sku": "PURE-1104",
+  "imagePath": "automation/generated/ai-posts/homeflow-uf-classic-2026-12-26-cdb60b5e8602.jpg",
+  "imageBytes": 103165,
+  "imageContentType": "image/jpeg",
+  "sha256": "cdb60b5e8602a40b94a60546d0f6d0db528e5043539cefe90f7af5b70cc287a8",
+  "captionModel": "Qwen/Qwen2.5-0.5B-Instruct",
+  "caption": "HomeFlow UF Classic | UF Purifiers\n\nA compact ultrafiltration purifier for particle reduction and dependable point-of-use water treatment.\n\nFind the PUREFLOW fit for your home.",
+  "hashtags": [
+    "#PUREFLOW",
+    "#WaterCare",
+    "#HomeWaterCare",
+    "#SmartLiving",
+    "#WaterFiltration",
+    "#CleanWater",
+    "#WaterPurifier"
+  ],
+  "imageProvider": "local Segmind-Vega (Apache-2.0)"
+}

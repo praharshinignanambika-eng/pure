@@ -1,0 +1,15 @@
+{
+  "checkedAtUtc": "2026-12-26T00:00:00.000Z",
+  "scope": "Test mode only, no live activation and no real transaction",
+  "officialAssignmentStatesTestKeysNeedZeroKycOrDocuments": true,
+  "razorpayDocsStateTestModeUsesSimulatedTransactions": true,
+  "razorpayDocsStateTestApiKeysAreSeparateFromLiveKeys": true,
+  "razorpayDocsStateTestApiKeysCanBeGeneratedWithoutWebsiteDetails": true,
+  "sources": [
+    "https://razorpay.com/docs/api/sandbox-setup",
+    "https://razorpay.com/docs/payments/set-up",
+    "https://axisbank-docs.razorpay.com/payments/dashboard/account-settings/api-keys"
+  ],
+  "credentialsRecorded": false,
+  "liveModeEnabled": false
+}

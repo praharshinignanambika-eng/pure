@@ -1,0 +1,16 @@
+{
+  "name": "pureflow-automation-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "n8n start",
+    "import": "n8n import:workflow --input=./pureflow-instagram-daily.json",
+    "import:errors": "n8n import:workflow --input=./pureflow-instagram-error-handler.json"
+  },
+  "dependencies": {
+    "n8n": "2.50.20"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

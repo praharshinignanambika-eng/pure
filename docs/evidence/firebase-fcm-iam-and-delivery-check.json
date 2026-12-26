@@ -1,0 +1,11 @@
+{
+  "checkedAtUtc": "2026-12-26T12.07.12Z",
+  "projectId": "pureflow-982c2",
+  "iamPolicyRead": false,
+  "iamPolicyHttpStatus": 403,
+  "sendAttempted": true,
+  "sendProviderAccepted": false,
+  "sendErrorCode": "messaging/mismatched-credential",
+  "credentialValuesRecorded": false,
+  "deviceTokenRecorded": false
+}

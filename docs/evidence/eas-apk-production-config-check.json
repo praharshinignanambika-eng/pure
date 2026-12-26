@@ -1,0 +1,9 @@
+{
+  "checkedAtUtc": "2026-12-26T09:40:32.5196133Z",
+  "bundlePresent": true,
+  "containsFirebaseProjectId": true,
+  "containsProductionApiOrigin": true,
+  "containsAndroidEmulatorApiHost": false,
+  "expoMetroDevServerDefaultLiteralPresent": true,
+  "note": "The localhost:8081 literal is the Expo Metro dev-server default; production API origin is compiled in and no 10.0.2.2 API origin is present."
+}

@@ -1,0 +1,699 @@
+{
+  "id": "AJ9rMu5wskzJLnQI",
+  "name": "PUREFLOW daily Instagram product post",
+  "active": false,
+  "nodes": [
+    {
+      "id": "daily-schedule",
+      "name": "Daily 09:00 IST",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "notes": "Runs once each day in Asia/Kolkata."
+    },
+    {
+      "id": "claim-daily-slot",
+      "name": "Claim daily product slot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://pureflow-admin-six.vercel.app/api/automation/claim",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ `Bearer ${$env.PUREFLOW_MARKETING_UPLOAD_SECRET}` }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { runDate: $now.setZone('Asia/Kolkata').toFormat('yyyy-LL-dd') } }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "download-reference",
+      "name": "Download product reference",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Claim daily product slot').item.json.product.imageUrl }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "generate-caption",
+      "name": "Generate factual caption and hashtags",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8788/caption",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Pureflow-Key",
+              "value": "={{$env.PUREFLOW_IMAGE_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { product_name: $('Claim daily product slot').item.json.product.name, category: $('Claim daily product slot').item.json.product.category, verified_benefits: $('Claim daily product slot').item.json.product.description || '', sku: $('Claim daily product slot').item.json.product.sku || '' } }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "restore-reference-binary",
+      "name": "Restore reference binary for AI image",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        500
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const reference = $('Download product reference').item;\nif (!reference?.binary?.data) throw new Error('Downloaded reference image binary data is unavailable.');\nreturn { json: { ...$json }, binary: { data: reference.binary.data } };"
+      }
+    },
+    {
+      "id": "generate-image",
+      "name": "Generate product-specific AI image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1020,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8787/generate",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Pureflow-Key",
+              "value": "={{$env.PUREFLOW_IMAGE_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "product_name",
+              "value": "={{ $('Claim daily product slot').item.json.product.name }}"
+            },
+            {
+              "name": "category",
+              "value": "={{ $('Claim daily product slot').item.json.product.category }}"
+            },
+            {
+              "name": "verified_benefits",
+              "value": "={{ $('Claim daily product slot').item.json.product.description || '' }}"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "reference_image",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 600000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 10000
+    },
+    {
+      "id": "upload-blob",
+      "name": "Upload AI image to public Vercel Blob",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1280,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://pureflow-admin-six.vercel.app/api/automation/image",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ `Bearer ${$env.PUREFLOW_MARKETING_UPLOAD_SECRET}` }}"
+            },
+            {
+              "name": "X-Pureflow-Product-ID",
+              "value": "={{ $('Claim daily product slot').item.json.product.id }}"
+            },
+            {
+              "name": "X-Pureflow-Run-Date",
+              "value": "={{ $('Claim daily product slot').item.json.runDate }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "image",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "build-post",
+      "name": "Build verified Instagram payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const claim = $('Claim daily product slot').item.json;\nconst generated = $('Generate factual caption and hashtags').item.json;\nconst upload = $input.item.json;\nif (!upload.uploaded || !/^https:\\//i.test(upload.url || '')) throw new Error('Public image upload was not verified.');\nconst tags = Array.isArray(generated.hashtags) ? generated.hashtags.filter(tag => /^#[A-Za-z0-9_]+$/.test(String(tag))).slice(0, 8) : [];\nconst caption = `${generated.caption || ''}${tags.length ? `\\n\\n${tags.join(' ')}` : ''}`.slice(0, 2200);\nif (!caption.startsWith(claim.product.name)) throw new Error('Caption does not match the selected product.');\nreturn { json: { runDate: claim.runDate, productId: claim.product.id, productName: claim.product.name, imageUrl: upload.url, caption, mediaContainerId: '' } };"
+      }
+    },
+    {
+      "id": "record-generated",
+      "name": "Record generated content in Firestore",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1800,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://pureflow-admin-six.vercel.app/api/automation/record",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ `Bearer ${$env.PUREFLOW_MARKETING_UPLOAD_SECRET}` }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { runDate: $('Build verified Instagram payload').item.json.runDate, productId: $('Build verified Instagram payload').item.json.productId, status: 'generated', caption: $('Build verified Instagram payload').item.json.caption, imageUrl: $('Build verified Instagram payload').item.json.imageUrl } }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "check-meta",
+      "name": "Check Instagram publishing authorization",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2060,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const payload = $('Build verified Instagram payload').item.json;\nreturn { json: { ...payload, instagramConfigured: Boolean($env.META_INSTAGRAM_ACCESS_TOKEN && $env.META_INSTAGRAM_USER_ID) } };"
+      }
+    },
+    {
+      "id": "if-meta",
+      "name": "Instagram credentials configured?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2320,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "instagram-configured",
+              "leftValue": "={{$json.instagramConfigured}}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "credential-gate",
+      "name": "Await Meta publishing authorization",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2580,
+        520
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "return { json: { publishing: 'deferred', reason: 'Meta Instagram publishing credentials are not configured.', productId: $json.productId, runDate: $json.runDate, publicImageUrl: $json.imageUrl } };"
+      }
+    },
+    {
+      "id": "create-container",
+      "name": "Create Instagram image container",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2580,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ `https://graph.facebook.com/${$env.META_INSTAGRAM_GRAPH_VERSION || 'v27.0'}/${$env.META_INSTAGRAM_USER_ID}/media` }}",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "image_url",
+              "value": "={{ $('Build verified Instagram payload').item.json.imageUrl }}"
+            },
+            {
+              "name": "caption",
+              "value": "={{ $('Build verified Instagram payload').item.json.caption }}"
+            },
+            {
+              "name": "access_token",
+              "value": "={{$env.META_INSTAGRAM_ACCESS_TOKEN}}"
+            },
+            {
+              "name": "is_ai_generated",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "record-container",
+      "name": "Record Instagram container before publish",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2840,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://pureflow-admin-six.vercel.app/api/automation/record",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ `Bearer ${$env.PUREFLOW_MARKETING_UPLOAD_SECRET}` }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { runDate: $('Build verified Instagram payload').item.json.runDate, productId: $('Build verified Instagram payload').item.json.productId, status: 'publishing', mediaContainerId: $('Create Instagram image container').item.json.id, caption: $('Build verified Instagram payload').item.json.caption, imageUrl: $('Build verified Instagram payload').item.json.imageUrl } }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "wait-processing",
+      "name": "Wait for media processing",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3100,
+        200
+      ],
+      "parameters": {
+        "amount": 30,
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "publish-post",
+      "name": "Publish Instagram post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3360,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ `https://graph.facebook.com/${$env.META_INSTAGRAM_GRAPH_VERSION || 'v27.0'}/${$env.META_INSTAGRAM_USER_ID}/media_publish` }}",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "creation_id",
+              "value": "={{ $('Create Instagram image container').item.json.id }}"
+            },
+            {
+              "name": "access_token",
+              "value": "={{$env.META_INSTAGRAM_ACCESS_TOKEN}}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "retryOnFail": false
+    },
+    {
+      "id": "record-published",
+      "name": "Record confirmed Instagram publication",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3620,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://pureflow-admin-six.vercel.app/api/automation/record",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ `Bearer ${$env.PUREFLOW_MARKETING_UPLOAD_SECRET}` }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { runDate: $('Build verified Instagram payload').item.json.runDate, productId: $('Build verified Instagram payload').item.json.productId, status: 'published', instagramMediaId: $('Publish Instagram post').item.json.id, caption: $('Build verified Instagram payload').item.json.caption, imageUrl: $('Build verified Instagram payload').item.json.imageUrl } }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily 09:00 IST": {
+      "main": [
+        [
+          {
+            "node": "Claim daily product slot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim daily product slot": {
+      "main": [
+        [
+          {
+            "node": "Download product reference",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download product reference": {
+      "main": [
+        [
+          {
+            "node": "Generate factual caption and hashtags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate factual caption and hashtags": {
+      "main": [
+        [
+          {
+            "node": "Restore reference binary for AI image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore reference binary for AI image": {
+      "main": [
+        [
+          {
+            "node": "Generate product-specific AI image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate product-specific AI image": {
+      "main": [
+        [
+          {
+            "node": "Upload AI image to public Vercel Blob",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload AI image to public Vercel Blob": {
+      "main": [
+        [
+          {
+            "node": "Build verified Instagram payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build verified Instagram payload": {
+      "main": [
+        [
+          {
+            "node": "Record generated content in Firestore",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record generated content in Firestore": {
+      "main": [
+        [
+          {
+            "node": "Check Instagram publishing authorization",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Instagram publishing authorization": {
+      "main": [
+        [
+          {
+            "node": "Instagram credentials configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram credentials configured?": {
+      "main": [
+        [
+          {
+            "node": "Create Instagram image container",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Await Meta publishing authorization",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Instagram image container": {
+      "main": [
+        [
+          {
+            "node": "Record Instagram container before publish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Instagram container before publish": {
+      "main": [
+        [
+          {
+            "node": "Wait for media processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for media processing": {
+      "main": [
+        [
+          {
+            "node": "Publish Instagram post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Instagram post": {
+      "main": [
+        [
+          {
+            "node": "Record confirmed Instagram publication",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata",
+    "errorWorkflow": "Vf4tRvFsKlGdK3Nl",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveExecutionProgress": true,
+    "executionTimeout": 900
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

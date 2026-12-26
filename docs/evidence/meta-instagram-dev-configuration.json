@@ -1,0 +1,35 @@
+{
+  "observedAtUtc": "2026-12-26T06:19:58.0836245Z",
+  "metaAppId": "1181897780864651",
+  "configurationId": "1482479838286334",
+  "configurationName": "PUREFLOW Instagram Profile and",
+  "loginVariation": "General",
+  "tokenType": "User access token",
+  "permissions": [
+    "instagram_basic",
+    "instagram_content_publish"
+  ],
+  "instagramUsername": "pureflow486",
+  "instagramUserId": "17841434850417524",
+  "appPublished": false,
+  "accessTokenConfigured": false,
+  "note": "Configuration created in Meta development mode after user confirmation. Instagram tester must accept the invitation in Instagram Apps and Websites before the authorization flow can be completed.",
+  "suatConfigurationId": "3360309921024671",
+  "suatConfigurationName": "PUREFLOW Instagram SUAT",
+  "suatTokenType": "System-user access token",
+  "suatTokenExpiration": "Never",
+  "suatPermissions": [
+    "instagram_basic",
+    "instagram_content_publish"
+  ],
+  "suatInstagramLoginCompatibilityVerified": true,
+  "suatConfigurationCreatedAtUtc": "2026-12-26T06:35:08.5425654Z",
+  "accessTokenGenerated": false,
+  "testerInvitationStatus": "Pending",
+  "publicationVerified": false,
+  "suatNote": "Meta marks configuration 3360309921024671 Instagram Login Compatible. Meta setup says an Instagram Tester account must be added before generating access tokens. Meta currently lists pureflow486 as Pending. No token was generated and no Instagram publication was attempted.",
+  "credentialStoragePrepared": true,
+  "credentialStorageMethod": "Windows DPAPI protected for current user; launcher reads runtime/meta-instagram-access-token.dpapi only; plaintext .env token entry ignored",
+  "tokenStorageHelper": "automation/scripts/store-meta-instagram-token.ps1",
+  "tokenStillMissing": true
+}

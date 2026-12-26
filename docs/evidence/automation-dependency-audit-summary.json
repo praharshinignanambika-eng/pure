@@ -1,0 +1,41 @@
+{
+  "observedAtUtc": "2026-12-26T06:41:05.7945861Z",
+  "lockfile": "automation/package-lock.json",
+  "installedN8nVersion": "2.50.20",
+  "npmRegistryLatestN8nVersion": "2.50.20",
+  "registryTagChecked": "latest",
+  "auditVulnerabilityCounts": {
+    "info": 0,
+    "low": 2,
+    "moderate": 42,
+    "high": 66,
+    "critical": 32,
+    "total": 142
+  },
+  "directlyVulnerablePackages": [
+    {
+      "severity": "high",
+      "npmAuditFixRecommendation": "1.17.0 (major downgrade)",
+      "name": "n8n",
+      "decision": "Not applied because it is a breaking downgrade and the installed version is already npm latest.",
+      "currentVersion": "2.50.20"
+    }
+  ],
+  "criticalUniquePackages": 32,
+  "npmAuditEvidence": "docs/evidence/npm-audit-automation.json",
+  "dryRun": "npm audit fix --dry-run produced no output for about 45 seconds and was cancelled; no dependency changes were applied.",
+  "runtimeExposure": {
+    "imageService": "127.0.0.1:8787",
+    "captionService": "127.0.0.1:8788",
+    "n8n": "127.0.0.1:5678"
+  },
+  "mitigation": "All three currently listening automation services are bound to loopback. n8n owner authentication remains enabled based on existing project evidence. Do not expose these ports publicly.",
+  "remaining": "The current latest n8n release still has 32 critical transitive dependency records and 66 high records in the npm advisory graph. No compatible n8n version fix was identified. Review a future release and retest before upgrading.",
+  "latestRuntimeCheck": {
+    "observedAtUtc": "2026-12-26T06:46:59.7033839Z",
+    "n8n": "127.0.0.1:5678 listener previously observed",
+    "captionService": "127.0.0.1:8788 health 200 and model_loaded true",
+    "imageService": "127.0.0.1:8787 health 200 and model_loaded true",
+    "imageStartupTask": "Task state Ready, last result 0x8007042B, while the service process remains healthy; automatic recovery from task failure is not yet verified"
+  }
+}

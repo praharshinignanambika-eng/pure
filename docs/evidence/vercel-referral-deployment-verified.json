@@ -1,0 +1,23 @@
+{
+  "checkedAtUtc": "2026-12-26T09:31:35.3320823Z",
+  "productionUrl": "https://pureflow-admin-six.vercel.app",
+  "deploymentId": "dpl_HKMpHq6isp3vmB9zahz7ciJzggqt",
+  "deploymentReadyState": "READY",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "bodyMarker": "login document"
+    },
+    {
+      "path": "/api/catalog",
+      "status": 200,
+      "bodyMarker": "customer catalog"
+    },
+    {
+      "path": "/api/referrals",
+      "status": 401,
+      "bodyMarker": "{\"error\":\"Sign in required.\"}"
+    }
+  ]
+}

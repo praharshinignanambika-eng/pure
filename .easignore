@@ -1,0 +1,45 @@
+# Keep the repository's existing secret and dependency exclusions in effect.
+node_modules/
+**/node_modules/
+**/.venv/
+**/.cache/
+**/.cxx/
+automation/runtime/
+automation/generated/
+.next/
+**/.next/
+.expo/
+**/.expo/
+mobile/.expo/
+dist/
+**/dist/
+mobile/dist/
+web-build/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+*.pem
+*.jks
+*.p12
+*.key
+firebase-debug.log
+firestore-debug.log
+admin/.firebase-web-config.tmp.json
+.vercel
+
+# Omit generated native build outputs while preserving Android source/config.
+**/.gradle/
+mobile/android/app/build/
+mobile/android/build/
+mobile/android/local.properties
+mobile/android/app/.cxx/
+mobile/android/.cxx/
+mobile/.cxx/
+mobile/android/app/build/
+mobile/android/build/
+mobile/.eas-archive-inspect/
+mobile/.eas-archive-inspect*/
+
+# EAS only needs the project files, not the shallow Git metadata.
+.git

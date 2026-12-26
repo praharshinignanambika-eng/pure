@@ -1,0 +1,14 @@
+{
+  "verifiedAtUtc": "2026-12-26T08:59:19.700Z",
+  "publicAdminUrl": "https://pureflow-admin-six.vercel.app",
+  "adminLogin": "PASS with Firebase admin custom claim",
+  "unauthenticatedLoginPage": "PASS; public login page loads without privileged records",
+  "realtimeServiceBooking": "PASS; newly created test booking appeared without page refresh",
+  "pageLoadsBeforeAndAfterWrite": 1,
+  "pageReloadUsed": false,
+  "bookingId": "0BhLtaD7uaHcVN4KjEnT",
+  "recordSource": "Firebase Firestore serviceBookings",
+  "recordProblem": "PUREFLOW live admin listener acceptance test. No service visit requested.",
+  "paymentStatus": "not applicable; service booking is not a paid order",
+  "notifications": "delivery not asserted by this test"
+}

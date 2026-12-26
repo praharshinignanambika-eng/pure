@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+diffusers==0.43.0
+transformers==5.27.1
+accelerate==1.16.0
+safetensors==0.8.0
+fastapi==0.168.5
+uvicorn[standard]==0.58.0
+pillow==13.0.0
+python-multipart>=0.0.20,<1

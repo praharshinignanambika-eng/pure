@@ -1,0 +1,22 @@
+{
+  "verifiedAtUtc": "2026-12-26T08:10:13.8057922+00:00",
+  "verificationMethod": "Meta Graph API media lookup plus Firebase Admin SDK document read",
+  "scheduledExecutionId": "16",
+  "scheduledTriggerObserved": true,
+  "manualExecutionIssued": false,
+  "workflowId": "AJ9rMu5wskzJLnQI",
+  "executionStatus": "success",
+  "executionStartedAt": "2026-12-26 08:05:25.209",
+  "executionStoppedAt": "2026-12-26 08:07:41.289",
+  "productId": "pf-11-04",
+  "productName": "HomeFlow UF Classic",
+  "mediaId": "18066338465647321",
+  "permalink": "https://www.instagram.com/p/DhZ4rzBlVvm/",
+  "caption": "HomeFlow UF Classic | UF Purifiers\n\nA compact ultrafiltration purifier for particle reduction and dependable point-of-use water treatment.\n\nFind the PUREFLOW fit for your home.\n\n#PUREFLOW #WaterCare #HomeWaterCare #SmartLiving #WaterFiltration #CleanWater #WaterPurifier",
+  "instagramTimestamp": "2026-12-26T13:37:38+05:30",
+  "publicImageUrl": "https://rqbyfrzy3cdgn93g.public.blob.vercel-storage.com/daily/2026-12-26/pf-11-04-cdb60b5e8602a40b94a60546.jpg",
+  "firestoreDocument": "automationPosts/daily-2026-12-26",
+  "firestoreStatus": "published",
+  "firestoreMediaId": "18066338465647321",
+  "firestoreRecordVerified": true
+}

@@ -1,0 +1,7 @@
+{
+  "checkedAtUtc": "2026-12-26T11:16:54.916Z",
+  "query": "Google Service Usage API read of fcm.googleapis.com state",
+  "httpStatus": 200,
+  "state": "ENABLED",
+  "credentialValuesRecorded": false
+}

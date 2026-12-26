@@ -1,0 +1,13 @@
+{
+  "checkedAtUtc": "2026-12-26T10:22:58.2174917Z",
+  "productionUrl": "https://pureflow-admin-six.vercel.app",
+  "rootStatus": 200,
+  "catalogApiStatus": 200,
+  "catalogProductCount": 60,
+  "unauthenticatedRetailRole": "customer",
+  "unauthorizedWholesaleFields": 0,
+  "adminProductPostUnauthenticatedStatus": 403,
+  "dealerAdminPatchUnauthenticatedStatus": 401,
+  "serviceAdminPatchUnauthenticatedStatus": 401,
+  "checks": "Read-only public catalog; unauthenticated mutation requests used empty bodies and were rejected before mutation."
+}

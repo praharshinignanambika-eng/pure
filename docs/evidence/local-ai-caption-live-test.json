@@ -1,0 +1,18 @@
+{
+  "verifiedAtUtc": "2026-12-26T04:38:31.3145635+00:00",
+  "productSku": "pf-11-04",
+  "httpStatus": 200,
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "elapsedSeconds": 115.16,
+  "caption": "HomeFlow UF Classic | UF Water Purifier\n\nFind the PUREFLOW fit for your home.",
+  "hashtags": [
+    "#PUREFLOW",
+    "#WaterCare",
+    "#HomeWaterCare",
+    "#SmartLiving",
+    "#WaterFiltration",
+    "#WaterPurifier"
+  ],
+  "publicationAttempted": false,
+  "note": "Direct authenticated local model response only. No Instagram publication."
+}

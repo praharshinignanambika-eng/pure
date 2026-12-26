@@ -1,0 +1,13 @@
+{
+  "verifiedAtUtc": "2026-12-26T08:03:29.7072119+00:00",
+  "productionUrl": "https://pureflow-admin-six.vercel.app",
+  "loginShellHttpStatus": 200,
+  "automationClaimUnauthenticatedHttpStatus": 401,
+  "automationImageUnauthenticatedHttpStatus": 401,
+  "catalogApiHttpStatus": 200,
+  "catalogProductCount": 60,
+  "dealerWholesalePriceExposedInPublicCatalog": false,
+  "deploymentTarget": "production",
+  "deploymentStatus": "READY",
+  "evidenceSource": "direct unauthenticated HTTP requests to the production URL"
+}

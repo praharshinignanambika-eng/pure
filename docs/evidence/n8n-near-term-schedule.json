@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-12-26T03:52:20.138Z",
+  "workflowId": "AJ9rMu5wskzJLnQI",
+  "active": true,
+  "status": 200,
+  "versionId": "e78bf57a-dcbc-489e-9788-1700f12a8a76",
+  "timezone": "Asia/Kolkata",
+  "errorWorkflow": "Vf4tRvFsKlGdK3Nl",
+  "schedule": {
+    "field": "days",
+    "triggerAtHour": 9,
+    "triggerAtMinute": 25
+  },
+  "temporaryTestRun": "09:25 Asia/Kolkata",
+  "publicationAuthorizationConfigured": false
+}

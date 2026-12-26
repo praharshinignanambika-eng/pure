@@ -1,0 +1,14 @@
+{
+  "checkedAtUtc": "2026-12-26T10:04:32.5288409Z",
+  "apk": "dist/PUREFLOW-Android-Release-EAS.apk",
+  "buildId": "29154b8a-9e20-4036-938a-19aa2de146a7",
+  "bundleEntryFound": true,
+  "knownCssSelectorRuntimeMarkers": {
+    "svg-css": false,
+    "findAll": true,
+    "removeSubsets": false,
+    "cssSelectOpts": false,
+    "css-select": false
+  },
+  "interpretation": "Static marker scan only; runtime reachability is not established by marker absence or presence."
+}

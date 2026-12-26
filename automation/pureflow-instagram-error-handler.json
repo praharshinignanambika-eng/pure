@@ -1,0 +1,100 @@
+{
+  "id": "Vf4tRvFsKlGdK3Nl",
+  "name": "PUREFLOW Instagram error logger",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata"
+  },
+  "nodes": [
+    {
+      "id": "error-trigger",
+      "name": "Instagram workflow failed",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "normalize-error",
+      "name": "Normalize error details",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const data = $input.item.json || {}; return { json: { execution: data.execution || {}, workflow: data.workflow || {}, error: data.error || null } };"
+      }
+    },
+    {
+      "id": "record-error",
+      "name": "Record protected error event",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://pureflow-admin-six.vercel.app/api/automation/error",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ `Bearer ${$env.PUREFLOW_MARKETING_UPLOAD_SECRET}` }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Instagram workflow failed": {
+      "main": [
+        [
+          {
+            "node": "Normalize error details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize error details": {
+      "main": [
+        [
+          {
+            "node": "Record protected error event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "versionId": "pureflow-error-1.1.0",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

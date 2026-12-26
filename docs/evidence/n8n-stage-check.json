@@ -1,0 +1,26 @@
+{
+  "recordedAt": "2026-12-26T02:04:34.2295129Z",
+  "health": {
+    "n8n": "HTTP 200",
+    "imageService": "HTTP 200",
+    "captionService": "HTTP 200",
+    "binding": "127.0.0.1 only"
+  },
+  "databaseSnapshot": {
+    "dailyWorkflowCopies": 2,
+    "dailyWorkflowsActive": 0,
+    "errorWorkflowActive": 0,
+    "configuredCredentialRows": 0,
+    "executions": 0
+  },
+  "verifiedStages": [
+    "Local AI image generation returned a valid 1024x1024 JPEG",
+    "Local caption service returned catalog-accurate copy and hashtags"
+  ],
+  "unverifiedStages": [
+    "Google Sheets OAuth",
+    "Cloudinary credentials",
+    "Meta/Instagram publishing permission",
+    "Scheduled Instagram publication"
+  ]
+}

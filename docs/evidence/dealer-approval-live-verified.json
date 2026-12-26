@@ -1,0 +1,19 @@
+{
+  "verifiedAtUtc": "2026-12-26T09:03:53.816Z",
+  "publicAdminUrl": "https://pureflow-admin-six.vercel.app",
+  "adminLogin": "PASS with Firebase admin custom claim",
+  "applicationId": "pAiPQD1Ys550knfH5Cl0",
+  "businessName": "PUREFLOW_E2E_DEALER",
+  "before": {
+    "applicationStatus": "pending",
+    "userRoleBefore": "customer"
+  },
+  "after": {
+    "applicationStatus": "approved",
+    "userRole": "dealer",
+    "dealerStatus": "approved"
+  },
+  "adminUiUpdatedWithoutPageRefresh": true,
+  "pageLoadsBeforeAndAfterApproval": 1,
+  "approvalAction": "Admin UI Approve button"
+}

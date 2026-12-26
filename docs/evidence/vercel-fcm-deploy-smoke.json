@@ -1,0 +1,10 @@
+{
+  "checkedAtUtc": "2026-12-26T10:21:22.3508635Z",
+  "productionUrl": "https://pureflow-admin-six.vercel.app",
+  "rootStatus": 200,
+  "catalogApiStatus": 200,
+  "catalogProductCount": 60,
+  "unauthorizedWholesaleFields": 0,
+  "adminProductsUnauthenticatedStatus": 405,
+  "adminDataDenied": false
+}

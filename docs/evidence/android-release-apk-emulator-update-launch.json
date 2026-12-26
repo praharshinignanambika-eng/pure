@@ -1,0 +1,9 @@
+{
+  "checkedAtUtc": "2026-12-26T10:05:01.5898645Z",
+  "device": "Android emulator",
+  "apk": "dist/PUREFLOW-Android-Release-EAS.apk",
+  "buildId": "29154b8a-9e20-4036-938a-19aa2de146a7",
+  "install": "PASS",
+  "launch": "PASS",
+  "authenticatedSessionAfterUpdate": "PASS"
+}
