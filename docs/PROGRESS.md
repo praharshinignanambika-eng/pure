@@ -103,3 +103,10 @@ The APK uses the EAS `preview` internal APK profile and remote signing credentia
 - Firebase accepted a password-reset email request. The account owner must set the password through that email before Admin sign-in can be verified. Password reset delivery and dashboard login are still pending.
 - Evidence: `docs/evidence/firebase-admin-claim-provisioned.json` and `docs/evidence/firebase-admin-access-onboarding.json`.
 
+
+## 2026-12-26 — GitHub push preparation
+
+- Created a local `main`-branch commit for the designated PUREFLOW workspace and configured the user-provided `https://github.com/praharshinambika-eng/pure` as `origin`. The project has 475 tracked files. Gitleaks 8.30.1 reports zero staged-tree findings.
+- The Meta-token backup folder, runtime credentials, screenshot captures with account text, and one identifier-bearing smoke record are excluded from the Git tree. The EAS APK remains outside the Git repository because the distribution artifact is larger than GitHub’s ordinary per-file limit.
+- The repository push is pending GitHub CLI device authorization in the official login window.
+
